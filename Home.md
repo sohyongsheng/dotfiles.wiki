@@ -6,7 +6,10 @@ alias con='git --git-dir ${HOME}/.config.git/ --work-tree ${HOME}'
 
 
 don't show untracked files (eg. when doing con status)
-con config --local status.showUntrackedFiles no
+con config status.showUntrackedFiles no
+
+maybe do this???
+con config --add remote.origin.fetch "+refs/heads/*:refs/remotes/origin/*"
 
 con checkout master
 

@@ -22,10 +22,11 @@ con submodule foreach 'git checkout master'
 for work, chagne user email to work email
 con config user.email yongsheng.soh@stengg.com
 
-rm -rf .bash_aliases .bashrc .gitconfig .gitmodules .tmux.conf .tmux .vimrc .vim .config.git
+
 
 ```
-git clone --bare git@github.com:sohyongsheng/dotfiles.git .config.git
+rm -rf .bash_aliases .bashrc .gitconfig .gitmodules .tmux.conf .tmux .vimrc .vim .config.git
+git clone --bare git@github.com:sohyongsheng/dotfiles.git ~/.config.git
 alias con='git --git-dir ${HOME}/.config.git/ --work-tree ${HOME}'
 con config --local status.showUntrackedFiles no
 con checkout

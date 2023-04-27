@@ -1,26 +1,46 @@
-clone to bare repo .config.git (all git files in this directory)
-git clone --bare git@github.com:sohyongsheng/dotfiles.git ~/.config.git
 
-add this alias
-alias con='git --git-dir ${HOME}/.config.git/ --work-tree ${HOME}'
+1. Clone this repo to a bare repo called `.config.git`. This contains
+   all the files that Git needs for its internal operation. By
+   convention, the bare repo ends with a `.git` extension.
+   
+       git clone --bare git@github.com:sohyongsheng/dotfiles.git ~/.config.git
+
+2. Add this alias `con`. This is like the normal `git` command, but
+   specifies the Git directory (internal files that Git uses), and the
+   working tree (actual files that we work on). We can use this alias
+   `con` in replacement of `git`, e.g. `con status`, `con branch`, `con
+   push`, etc.
+
+       alias con='git --git-dir ${HOME}/.config.git/ --work-tree ${HOME}'
+
+3. Don't show untracked files when doing `con status`. Otherwise, Git
+   would recursively list all files from the home directory, which would
+   either lag our computer or  flood the entire screen.
+
+       con config status.showUntrackedFiles no
+
+4. Configure the bare repo to add remote-tracking branches. By default,
+   bare repos don't have working trees, and hence Git doesn't expect us
+   to push/pull on bare repos, so Git didn't create remote-tracking
+   branches.
+
+       con config --add remote.origin.fetch "+refs/heads/*:refs/remotes/origin/*"
+
+5. Checkout the files from the bare repo onto the working tree.
+
+       con checkout master
 
 
-don't show untracked files (eg. when doing con status)
-con config status.showUntrackedFiles no
+6. Clone submodules. These are normally plugins.
 
-maybe do this???
+       con submodule update --init --recursive
 
-```
-con config --add remote.origin.fetch "+refs/heads/*:refs/remotes/origin/*"
-```
+7. The above command `submodule update` leaves each sub-repository in a
+   detached HEAD state. This may be problematic for plugin managers.
+   E.g. Tmux Plugin Manager (tpm) complains that we need to checkout the
+   master branch. So, it's good to run
 
-con checkout master
-
-update submodules
-con submodule update --init --recursive
-
-checkout master, so tpm can be updated also
-con submodule foreach 'git checkout master'
+       con submodule foreach 'git checkout master'
 
 link .gitconfig.common to .gitconfig
 ```[user]

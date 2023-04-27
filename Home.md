@@ -22,8 +22,17 @@ con submodule update --init --recursive
 checkout master, so tpm can be updated also
 con submodule foreach 'git checkout master'
 
-for work, chagne user email to work email
-con config user.email yongsheng.soh@stengg.com
+link .gitconfig.common to .gitconfig
+```[user]
+	email = {name@email.com}
+	name = {Your Name}
+[include]
+    path = .gitconfig.common
+```
+
+May wanna change email to personal email just for this repo:
+so that commits will be personal 
+con config user.email sohyongsheng@gmail.com
 
 
 

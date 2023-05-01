@@ -2,7 +2,7 @@ Clone this repo to a bare repo called `.config.git`. This contains all
 the files that Git needs for its internal operation. By convention, the
 bare repo ends with a `.git` extension.
 
-    git clone --bare git@github.com:sohyongsheng/dotfiles.git ~/.config.git
+    git clone --bare git@github.com:sohyongsheng/dotfiles.git ~/.config/dotfiles.git
 
 Add this alias `dof`. This is like the normal `git` command, but
 specifies the Git directory (internal files that Git uses), and the

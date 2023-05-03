@@ -39,14 +39,23 @@ otherwise tpm (Tmux Plugin Manager) would complain.
 
     dof submodule foreach 'git checkout master'
 
-Include common config options from `.gitconfig.common` to `.gitconfig`.
-E.g. a `.gitconfig` file could look like
+Include common config options in
 
-    [user]
-        email = {name@email.com}
-        name = {Your Name}
-    [include]
-        path = .gitconfig.common
+- `.gitconfig` from `.gitconfig.common`
+
+      [user]
+          email = {name@email.com}
+          name = {Your Name}
+      [include]
+          path = .gitconfig.common
+
+- `.bashrc` from `.bashrc.common`
+
+      # Other settings that we want to apply commonly to all our .bashrc
+      # files.
+      if [ -f ~/.bashrc.common ]; then
+          . ~/.bashrc.common
+      fi
 
 If needed, configure user email locally for this repo.
 

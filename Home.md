@@ -26,7 +26,7 @@ push/pull on bare repos, so Git didn't create remote-tracking branches.
 
 Checkout the files from the bare repo onto the working tree.
 
-    dof checkout master
+    dof submodule foreach 'git checkout master || git checkout main'
 
 Clone and update working trees of submodules. These are normally
 plugins.

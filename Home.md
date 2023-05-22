@@ -10,7 +10,7 @@ working tree (actual files that we work on). We can use this alias `dof`
 in replacement of `git`, e.g. `dof status`, `dof branch`, `dof push`,
 etc.
 
-    alias dof='git --git-dir ${HOME}/.config.git/ --work-tree ${HOME}'
+    alias dof='git --git-dir ${HOME}/.config/dotfiles.git/ --work-tree ${HOME}'
 
 Don't show untracked files when doing `dof status`. Otherwise, Git would
 recursively list all files from the home directory, which would either

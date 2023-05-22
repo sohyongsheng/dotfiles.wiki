@@ -26,7 +26,7 @@ push/pull on bare repos, so Git didn't create remote-tracking branches.
 
 Checkout the files from the bare repo onto the working tree.
 
-    dof submodule foreach 'git checkout master || git checkout main'
+    dof checkout master
 
 Clone and update working trees of submodules. These are normally
 plugins.
@@ -37,7 +37,7 @@ The above command `submodule update` leaves each sub-repository in a
 detached `HEAD` state. We'll need to checkout the master branch,
 otherwise tpm (Tmux Plugin Manager) would complain.
 
-    dof submodule foreach 'git checkout master'
+    dof submodule foreach 'git checkout master || git checkout main'
 
 Include common config options in
 

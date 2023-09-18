@@ -66,6 +66,16 @@ Install tmux plugins.
 1. Start a tmux session.
 2. Press <kbd>prefix</kbd> + <kbd>I</kbd> (capital I).
 
+Install vim-gtk, because it has clipboard support.
+
+    sudo apt install vim-gtk
+
+To check for clipboard support, run
+
+    vim --version
+
+If you see `+xterm_clipboard`, you are good to go.
+
 Generate helptags for vim plugins.
 
 1. Start vim.

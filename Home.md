@@ -1,1 +1,1 @@
-Refer to [this readme](https://github.com/sohyongsheng/dotfiles/wiki/.config/readme.md).
+Refer to [this readme](https://github.com/sohyongsheng/dotfiles/blob/master/.config/readme.md).
